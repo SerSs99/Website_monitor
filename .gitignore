@@ -1,0 +1,6 @@
+dati.env
+__pycache__/
+*.pyc
+log.text
+prova/
+venv/
