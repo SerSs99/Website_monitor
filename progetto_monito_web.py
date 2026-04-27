@@ -12,7 +12,7 @@ actual_value = None
 url = "https://www.gigroup.it/lavoro/aziende-che-assumono/amazon/amazon-castel-san-giovanni/?gad_source=1&gad_campaignid=15316983100&gclid=Cj0KCQjw-pHPBhCdARIsAHXYWP_d9OJX2G-g4rBrOam_1pIChtyJXdYtlau7feuli-o-UrkIUUisDsAaApGnEALw_wcB"
 TOKEN = os.getenv("TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
-print(CHAT_ID)
+
 def send_telegram(msg):
 	URL = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 	requests.post(URL, data={"chat_id": CHAT_ID, "text": msg})
