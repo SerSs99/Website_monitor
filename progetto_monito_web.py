@@ -9,10 +9,10 @@ from bs4 import BeautifulSoup
 import time
 old_value = None
 actual_value = None
-url = "https://www.gigroup.it/lavoro/aziende-che-assumono/amazon/amazon-castel-san-giovanni/?gad_source=1&gad_campaignid=15316983100&gclid=Cj0KCQjw-pHPBhCdARIsAHXYWP_d9OJX2G-g4rBrOam_1pIChtyJXdYtlau7feuli-o-UrkIUUisDsAaApGnEALw_wcB"
+url = "https://www.gigroup.it/lavoro/aziende-che-assumono/amazon/amazon-castel-san-giovanni/?gad_source=1&gad_campaignid=15316983100&gclid=Cj0KCQjwh-HPBhCIARIsAC0p3cewLuF7DhbaoLLAUy_mG8Y-DgVyTak5QtUmMRcOk_gniUORVlli_NAaAmSvEALw_wcB"
 TOKEN = os.getenv("TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
-
+cosa_cercare = "Attualmente non ci sono posizioni aperte."
 def send_telegram(msg):
 	URL = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
 	requests.post(URL, data={"chat_id": CHAT_ID, "text": msg})
@@ -28,18 +28,22 @@ def get_value():
 		if response.status_code != 200:
 			return f"Errore: Sito non raggiungibile (Status {response.status_code})"
 		soup = BeautifulSoup(response.text, "html.parser")
-		container = soup.find(id="page-content-element-9CFAAE0C-0B98-4613-9488-8A2A3916E9E4")
+		container = soup.find(
+				id="brxe-60110c")
 		if not container:
 			return None
 		testo_estratto = container.get_text(strip=True)
-		#print(f"Ecco cosa hai trovato: {testo_estratto}")
-
-		if "Attualmente non ci sono posizioni aperte." in testo_estratto:
-			print("trovato in testo estratto")
+#		print(f"Ecco cosa hai trovato: {testo_estratto}")
+#		print(f"{soup.text}")
+		if cosa_cercare in testo_estratto:
+			print("Trovato nel testo estratto")
+			actual_value = 1
+		elif cosa_cercare in soup.text:
+			print("Trovato nella zuppa.")
 			actual_value = 1
 		else:
-			print("non trovato in testo estratto")
-			actual_value = 0
+			print("Non trovato.")
+			actual_value=0
 	except Exception as e:
 		return f"Errore impevisto: {e}"
 	return actual_value
@@ -51,3 +55,4 @@ while True:
 		send_telegram("cambiamento rilevato")
 	old_value = actual_value
 	time.sleep(60*60)
+
